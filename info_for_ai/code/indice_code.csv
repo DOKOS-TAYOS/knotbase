@@ -1,7 +1,7 @@
 nombre_documento,ruta,descripcion_breve,tipo,estado,idioma_instrucciones
 Shared code rules,code/00_core.md,Local repository precedence safety typing compatibility verification and selective contract routing,instruction,active,en
 Shared intensive audit depth,code/shared_intensive_audit.md,Coverage saturation and inventory breadth contract loaded by bug dead-code performance and refactoring audits,instruction,active,en
-Shared ChatGPT-first remediation loop,code/shared_codex_remediation_loop.md,Direct post-inventory ChatGPT remediation minimal Codex handoff remote review checkpoint and completion contract for BUG DEAD OPT and REFACT,instruction,active,en
+Shared Codex-first remediation loop,code/shared_codex_remediation_loop.md,Direct post-inventory Codex correction verification integration checkpoint and completion contract for BUG DEAD OPT and REFACT,instruction,active,en
 Scientific experiment code minimalism,code/experimental_scientific_code.md,Minimal implementation structure for scientific experimental code loaded only when such code is generated or modified,instruction,active,en
 Repository identity,code/01_repository_identity.md,Authorship licensing notices citation and package metadata,instruction,active,en
 Preliminary assessment,code/02_preliminary_assessment.md,Existing-solution capability maturity and license assessment,instruction,active,en

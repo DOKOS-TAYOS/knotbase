@@ -2,6 +2,8 @@
 
 Usa este procedimiento para mantener `info_for_ai/info_user/papers.csv`.
 
+**Invariant:** Registra en `notas` la fecha exacta del primer envío verificado a arXiv con su enlace cuando exista. Consérvala separada de la última versión o publicación editorial. Si la fecha de envío editorial no se ha verificado, no la infieras del envío a arXiv ni de la fecha de publicación. Si solo se conoce el mes y una interfaz requiere el día, usa un valor convencional únicamente a petición del usuario y conserva explícitamente la precisión mensual y el carácter convencional en el catálogo.
+
 **Invariant:** Before any discovery or write, verify the configured user identity, writable private knowledge destination and the user's authorization. Never infer the publication author from the public upstream or an empty catalog. If any prerequisite is missing, stop and request the missing information.
 
 ## Objetivo

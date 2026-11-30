@@ -79,8 +79,8 @@ If the selected journal would require a disruptive scope change, report journal-
 
 Classify every backlog item as:
 
-- `ChatGPT/TeX` for manuscript-side scientific wording, structure, equations, bibliography integration, and direct manuscript assets;
-- `Codex/code` for experiment code, computational analyses, validated numerical artifacts, or substantial code-repository changes;
+- `TeX` for manuscript-side scientific wording, structure, equations, bibliography integration, and direct manuscript assets;
+- `Code` for experiment code, computational analyses, validated numerical artifacts, or substantial code-repository changes;
 - `Mixed` when verified code evidence must feed a manuscript change.
 
 For `Mixed`, record dependency direction; normally code evidence precedes TeX interpretation.
@@ -140,4 +140,4 @@ The backlog must be detailed enough that later work does not rerun the full jour
 
 After this inventory, a direct-continuation user response consisting only of `ok` authorizes **only preparation of the next revision batch proposal**. It does not authorize mutation. At that point load the indexed `paperfit_execution.md`, preserve the established manuscript, journal, evidence baseline, stable `PF-###` identifiers and statuses, prepare its `Proposed revision batch`, and stop for separate approval.
 
-The deferred execution owner preserves the established workflow semantics without reloading them here: a selected batch does not need to be a strict prefix of the backlog; manuscript diff rendering retains removals in red, additions in green; Codex stages delegate package construction to prompting; corrective work remains within the same approved `PF-###` items; and `batch completion` returns to proposal-only state for the next isolated `ok`.
+The deferred execution owner preserves the established workflow semantics without reloading them here: a selected batch does not need to be a strict prefix of the backlog; manuscript diff rendering retains removals in red, additions in green; execution stays in the same Codex context by default; corrective work remains within the same approved `PF-###` items; and `batch completion` returns to proposal-only state for the next isolated `ok`.

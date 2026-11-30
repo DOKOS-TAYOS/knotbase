@@ -223,9 +223,9 @@ Start directly with `Resultado:` unless one short opening sentence is genuinely 
 
 Do not repeat unchanged repository context, audit methodology, or previously reported findings in later batches.
 
-## Prompt handoff to Codex
+## Reuse of audit findings
 
-Structure findings so a later `#PROMPT Codex; ...` request can delegate one testing improvement without forcing Codex to rediscover the audit.
+Reuse findings directly in the same Codex context when implementing the approved testing improvement. An explicitly requested prompt or necessary context transfer should reuse that evidence without forcing rediscovery.
 
 Useful handoff context includes the finding identifier, exact files and symbols, production contract, current test gap, realistic missed regression, intended minimal test direction, out-of-scope production changes, fixtures or helpers involved, existing test commands, and acceptance criteria.
 

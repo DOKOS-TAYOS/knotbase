@@ -17,9 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 AI = ROOT / "info_for_ai"
 EXPECTED_COMMANDS = ("#HELP", "#PROMPT", "#PAPSYNC", "#CVSYNC", "#REPOSYNC", "#KBCHK", "#DEP", "#SEC", "#SHIP", "#CLEAN", "#RUNS", "#PR", "#CI", "#RELEASE", "#ISSUE", "#SYNC", "#TRIAGE", "#BITACORA", "#DEEP", "#LIT", "#SOTA", "#READ", "#PAPER", "#ARG", "#PROOF", "#OPP", "#REV", "#COM", "#DIFF", "#RESP", "#RESUB", "#JOURNAL", "#PAPERFIT", "#INIT", "#IDENT", "#ASSESS", "#BUG", "#OPT", "#DEAD", "#TEST", "#REPRO", "#FIX", "#CYCLE", "#REFAC", "#REFACT", "#DOC", "#READY", "#EXPL", "#NOTES", "#VIDEO", "#CLASS", "#TFG", "#TFM", "#BLOG", "#HTML", "#CV", "#CVEDIT", "#MAIL", "#LINKEDIN", "#CONTACT", "#DELIVER", "#REC", "#BIO", "#ME")
 EXPECTED_SOURCE = {
-    "AGENTS.md": ("611a06672cf2fb99889268741c3f3eecb4e53696", "public-routing-adapted"),
+    "AGENTS.md": ("26be6cac7e007cad514a790ef4c40eaf22ebcf60", "public-routing-adapted"),
     "info_for_ai/indice_dominios.csv": ("c5a3b7cb29e83719dd8303e1f4f93dde04e7692f", "public-routing-adapted"),
-    "info_for_ai/comandos.csv": ("8c57e847df45dd80d92a74bbc0efd6129d4e32e0", "public-subset-adapted"),
+    "info_for_ai/comandos.csv": ("44b4ff0aa468f31b2c3ee13843d4c77e3e4ef6f8", "public-subset-adapted"),
     "info_for_ai/comandos_lookup.csv": ("890701beb36f8a4ed80437341f16a080f1cd26aa", "public-routing-adapted"),
     "info_for_ai/iterative_continuation.md": ("89f7ff26efd2ad8db17b64e1a12c43e3274e819b", "verbatim"),
 }
@@ -170,6 +170,45 @@ class PublicRouterTests(unittest.TestCase):
         )
         self.assertEqual(sum(row[2] == "privacy-adapted" for row in rows[1:]), 21)
         self.assertEqual(sum(row[2] == "portable-owner-adapted" for row in rows[1:]), 9)
+
+    def test_codex_first_refresh_contract(self) -> None:
+        router = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        self.assertIn("Codex-prompt output gate", router)
+        self.assertIn("Codex-first development and model selection", router)
+        self.assertIn("GPT-6.1 Terra", router)
+        self.assertIn("GPT-6.2 Astra", router)
+        registry = {row[0]: row for row in csv_rows(AI / "comandos.csv")[1:]}
+        for command in ("#BUG", "#OPT", "#DEAD", "#REFACT"):
+            row = registry[command]
+            self.assertEqual(row[3], "remote-write")
+            self.assertIn("First invocation is inventory-only", row[10])
+            self.assertIn("isolated ok authorizes Codex", row[10])
+            self.assertIn("integrate each independent unit", row[10])
+        loop = (AI / "code/shared_codex_remediation_loop.md").read_text(encoding="utf-8")
+        self.assertIn("No mandatory ChatGPT review", loop)
+        self.assertIn("integration barrier", loop)
+        self.assertNotIn("ChatGPT-first", loop)
+        prompting = (AI / "prompting/01_codex_prompt_generation.md").read_text(encoding="utf-8")
+        self.assertIn("Local Knotbase instruction reuse", prompting)
+        self.assertIn("authorized Knotbase instance", prompting)
+        self.assertNotIn("dokos-instructions-knowledge", prompting)
+        self.assertIn("without subagents", prompting)
+        records = {row[0]: row[1:] for row in csv_rows(ROOT / "manifests/source_parity.csv")[1:]}
+        for relative in (
+            "info_for_ai/code/shared_intensive_audit.md",
+            "info_for_ai/code/shared_codex_remediation_loop.md",
+            "info_for_ai/code/03_bug_audit.md",
+            "info_for_ai/code/04_dead_code_audit.md",
+            "info_for_ai/code/09_performance_audit.md",
+            "info_for_ai/code/12_refactoring_audit.md",
+            "info_for_ai/code/13_test_suite_audit.md",
+            "info_for_ai/papers/01_peer_review_response.md",
+            "info_for_ai/papers/04_journal_targeted_review.md",
+            "info_for_ai/papers/paperfit_execution.md",
+            "info_for_ai/code/indice_code.csv",
+        ):
+            self.assertEqual(records[relative][1], "verbatim")
+            self.assertEqual(git_blob_sha(ROOT / relative), records[relative][0], relative)
 
     def test_html_index_is_complete_without_personal_letter_flow(self) -> None:
         rows = csv_rows(AI / "htmls/indice_htmls.csv")

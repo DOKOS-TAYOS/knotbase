@@ -109,7 +109,7 @@ Cuando sea relevante, esa actividad puede aparecer como experiencia propia o blo
 
 ## Voz y naturalidad
 
-**Default:** Evita la primera persona explícita. Prefiere redacción curricular sin sujeto, frases nominales o verbos de acción salvo petición expresa.
+**Invariant:** Redacta los CV profesionales en estilo impersonal por defecto, con frases nominales, construcciones sin sujeto explícito o formulaciones curriculares de contribución. La primera persona es una alternativa cuando mejora claramente la naturalidad o el usuario la solicita. No narres la trayectoria en tercera persona (`coordina`, `diseñó`, `investiga`, etc.). Mantén una voz coherente en todo el documento, salvo petición expresa.
 
 Evita grandilocuencia, lenguaje corporativo vacío, keyword dumps, taxonomías, metadatos y repetición de logros. Cada idea fuerte debe tener un lugar principal.
 

@@ -4,7 +4,7 @@
 
 Use this module to evaluate a repository for defects and define the technical correction contract for later remediation. Apply `shared_intensive_audit.md` for the shared inventory, coverage, saturation, presentation, and bounded-batch mechanics.
 
-For a direct `#BUG` invocation, the initial response is the audit inventory. After that inventory, `shared_codex_remediation_loop.md` owns the direct-command `ok` handoff, ChatGPT-first remediation, minimal Codex handoffs when necessary, remote review, human checkpoints, and completion semantics. The correction requirements in this module remain authoritative whether a correction is executed directly by ChatGPT, delegated narrowly to Codex, or reused by another workflow.
+For a direct `#BUG` invocation, the initial response is the audit inventory. After that inventory, `shared_codex_remediation_loop.md` owns the direct-command isolated `ok`, Codex-first remediation, verification, integration, human checkpoints, and completion semantics. This module remains authoritative for the technical correction requirements, including when reused by another workflow.
 
 ## Bug-specific coverage
 
@@ -60,13 +60,13 @@ The audit is complete when no confirmed or sufficiently probable actionable find
 
 Follow the shared initial-inventory contract. Do not propose patches. Never target a finding count or inflate the list with false positives, speculative concerns, or impractical edge cases.
 
-For a direct `#BUG` invocation, do not modify files or remote state after the inventory merely because findings are actionable. Wait for the isolated `ok` defined by `shared_codex_remediation_loop.md`; after that authorization, execute its ChatGPT-first remediation loop and delegate only concrete execution or verification dependencies that meet its Codex handoff criteria.
+For a direct `#BUG` invocation, do not modify files or remote state after the inventory merely because findings are actionable. Wait for the isolated `ok` defined by `shared_codex_remediation_loop.md`; after that authorization, execute its Codex-first remediation loop end to end.
 
-Do not load the GitHub integration module during the inventory-only first turn. Remote GitHub work starts only after the isolated `ok`, when ChatGPT begins authorized remediation or publication, or when returned Codex state must be reviewed.
+Do not load the GitHub integration module during the inventory-only first turn. Remote GitHub work starts only after the isolated `ok`, when Codex begins authorized publication or remote verification.
 
 ## Bug correction execution contract
 
-Apply this section to every correction unit in direct `#BUG` remediation, whether executed by ChatGPT or delegated to Codex, and whenever another workflow explicitly delegates a bounded bug correction to this module.
+Apply this section to every correction unit in direct `#BUG` remediation, and whenever another workflow explicitly delegates a bounded bug correction to this module.
 
 Fix the highest-priority safely actionable open findings first: `CRITICAL`, then `HIGH`, then `MEDIUM`, then `LOW`. A correction unit may contain one finding or a small tightly related group that can be reviewed and verified coherently. Do not expand a correction unit merely because more findings are available.
 
@@ -97,10 +97,10 @@ An unavailable local checkout changes the implementation route rather than the d
 
 When merge risk is material but an isolated remote branch and pull request are safe, publish or update the pull request and stop before merge. When publication itself is unsafe, keep the change unpublished and report the concrete blocker and what would be required to proceed safely.
 
-For direct `#BUG`, `shared_codex_remediation_loop.md` authorizes ChatGPT to publish and integrate verified in-scope corrections directly when safe. Any delegated Codex step must publish its verified task state when safe, return the resulting identifiers, and yield control to ChatGPT for independent remote review before remediation continues.
+For direct `#BUG`, `shared_codex_remediation_loop.md` authorizes Codex to publish and integrate verified in-scope corrections when safe. Verify the remote state and current checks before integrating or advancing to the next independent correction.
 
 ## Delegated continuation compatibility
 
 When another workflow explicitly reuses this bug correction contract, such as `#FIX`, that delegating workflow owns continuation authorization. In that context, a response consisting only of `ok` may authorize exactly one further correction batch when the delegating workflow says so, and remote-authorized bug corrections retain routine remote publication and integration. This compatibility clause does not change the direct `#BUG` state machine owned by `shared_codex_remediation_loop.md`.
 
-For repeated autonomous cleanup without the direct ChatGPT/Codex review loop, use `06_cyclic_agent_workflow.md` only when `#CYCLE` is explicitly selected.
+For repeated autonomous cleanup with the explicitly selected cyclic execution model, use `06_cyclic_agent_workflow.md` only when `#CYCLE` is explicitly selected.
