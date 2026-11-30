@@ -1,13 +1,13 @@
 # Knotbase
 
-**Portable, indexed AI workflows for ChatGPT Projects.** Knotbase organizes research, writing, coding, GitHub and personal-knowledge tasks into documented instructions that a compatible ChatGPT client can follow.
+**Portable, indexed AI workflows for ChatGPT and compatible AI clients.** Knotbase organizes research, writing, coding, GitHub and personal-knowledge tasks into documented instructions that a compatible ChatGPT client can follow.
 
 [![Public router validation](https://img.shields.io/github/actions/workflow/status/DOKOS-TAYOS/knotbase/validate-public-router.yml?branch=main&label=validation)](https://github.com/DOKOS-TAYOS/knotbase/actions/workflows/validate-public-router.yml)
 [![MIT License](https://img.shields.io/github/license/DOKOS-TAYOS/knotbase)](LICENSE)
 
-> **[Get started: set up your Knotbase Project](docs/GETTING_STARTED.md)** — choose a public or private copy, connect GitHub, and configure ChatGPT.
+> **[Use Knotbase now — no account or installation](PUBLIC_PROJECT_INSTRUCTIONS.md)** — copy these instructions into a chat or ChatGPT Project and use the public library directly.
 >
-> **[Open the ChatGPT Project instructions](PROJECT_INSTRUCTIONS.md)** — before pasting them into a Project, replace `YOUR_GITHUB_OWNER/YOUR_KNOTBASE_REPO` with the exact `owner/repository` of your own Knotbase instance.
+> **[Set up your own instance (optional)](docs/GETTING_STARTED.md)** — create a personal repository only if you want persistent knowledge, customization or owner-dependent GitHub workflows.
 
 ## What Knotbase provides
 
@@ -24,7 +24,17 @@ The public registry includes 64 commands. For example:
 
 These examples describe instruction routes; the connected client still needs the tools, access, and evidence required by a particular task. The public router and command registry define the current scope.
 
-## Getting started in five steps
+## Use the public library without setup
+
+1. Open [PUBLIC_PROJECT_INSTRUCTIONS.md](PUBLIC_PROJECT_INSTRUCTIONS.md) and copy its contents into an ordinary AI chat or, optionally, a ChatGPT Project's instructions. No placeholders need replacing.
+2. Ask your question or enter a registered command, for example `#HELP`, `#EXPL Explain Shannon entropy`, `#BLOG An introduction to compression` or `#PROMPT Chat; Explain this algorithm`.
+3. Supply only the material relevant to your task, such as a topic, pasted code, a manuscript or a local workspace. The assistant reads the live public router and only the needed modules.
+
+You do **not** need a GitHub account, connector, fork, clone, download or personal data setup. The AI client needs a way to read public files; if it cannot open them, paste the exact requested files from GitHub manually. You can also browse [AGENTS.md](AGENTS.md), the [command registry](info_for_ai/comandos.csv) and [domain index](info_for_ai/indice_dominios.csv) directly in your browser.
+
+Public-reference mode permits generic work, artifacts and authorized local code changes, subject to the workflow and tools. It does not permit remote writes or access to a configured personal knowledge store. For persistent personal records or owner-dependent automation, choose the optional installation below.
+
+## Optional: create your own instance in five steps
 
 1. **Choose your copy.** Use a public fork for public material, or create an independent private copy if you plan to keep personal records in the repository.
 2. **Make it your repository.** Clone or download Knotbase, then place it in the repository you control. Keep personal information out of the upstream and public forks.
@@ -36,6 +46,7 @@ For detailed steps and privacy choices, follow the **[Getting started guide](doc
 
 ## How the instruction files fit together
 
+- **`PUBLIC_PROJECT_INSTRUCTIONS.md`** points any compatible AI chat or Project at the shared public library in read-only reference mode.
 - **`PROJECT_INSTRUCTIONS.md`** points a ChatGPT Project at the user's own repository and requires the client to read its current `AGENTS.md` before routing a new task.
 - **`AGENTS.md`** is the public instruction router. It resolves compact commands through the canonical command lookup and registry, or selects a relevant public domain for a natural-language request.
 - **Indexed workflows** in `info_for_ai/` and `maintenance_for_ai/` supply the task-specific steps, evidence requirements, phase gates, and limits. The router loads only the files indexed for the selected task.
@@ -53,7 +64,8 @@ Never commit credentials, tokens, or private personal information to the public 
 
 | Guide | Purpose |
 | --- | --- |
-| [Getting started](docs/GETTING_STARTED.md) | Installation choices, ChatGPT Project setup, privacy, and first use |
+| [Getting started](docs/GETTING_STARTED.md) | Public-reference use, optional installation, privacy, and first use |
+| [Public-reference instructions](PUBLIC_PROJECT_INSTRUCTIONS.md) | Copy-ready prompt with no account, configuration or placeholders required |
 | [Project instructions](PROJECT_INSTRUCTIONS.md) | Copy-ready Project prompt; replace the repository placeholder before use |
 | [Bootstrap contract](BOOTSTRAP.md) | Owner-specific setup and permission requirements |
 | [Public router scope](docs/PUBLIC_ROUTER_SCOPE.md) | What the public instruction router includes and excludes |

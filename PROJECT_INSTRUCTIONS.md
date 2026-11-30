@@ -1,4 +1,6 @@
-# Knotbase — ChatGPT project instructions
+# Knotbase — ChatGPT project instructions (personal instance)
+
+For use without an account, personal repository or onboarding, use the separate [public-reference instructions](PUBLIC_PROJECT_INSTRUCTIONS.md) instead. The following contract is only for a user-owned instance.
 
 The authoritative instructions and user-owned knowledge base for this ChatGPT Project are stored in the GitHub repository `YOUR_GITHUB_OWNER/YOUR_KNOTBASE_REPO`.
 

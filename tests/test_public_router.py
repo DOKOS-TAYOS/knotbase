@@ -121,6 +121,31 @@ class PublicRouterTests(unittest.TestCase):
             for row in index[1:]:
                 self.assertTrue((AI / row[1]).is_dir() if row[1].endswith("/") else (AI / row[1]).is_file(), row[1])
 
+    def test_public_reference_entrypoint_and_boundaries(self) -> None:
+        prompt = (ROOT / "PUBLIC_PROJECT_INSTRUCTIONS.md").read_text(encoding="utf-8")
+        router = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        guide = (ROOT / "docs/GETTING_STARTED.md").read_text(encoding="utf-8")
+        bootstrap = (ROOT / "BOOTSTRAP.md").read_text(encoding="utf-8")
+        personal = (ROOT / "PROJECT_INSTRUCTIONS.md").read_text(encoding="utf-8")
+        self.assertIn("https://raw.githubusercontent.com/DOKOS-TAYOS/knotbase/main/AGENTS.md", prompt)
+        self.assertNotIn("YOUR_GITHUB_OWNER", prompt)
+        self.assertIn("Never start onboarding", prompt)
+        self.assertIn("paste or attach its contents", prompt)
+        self.assertIn("Do not load its empty personal scaffolds", prompt)
+        self.assertIn("## Public-reference mode (no installation)", router)
+        self.assertIn("Do not start onboarding", router)
+        self.assertIn("local code changes and tests", router)
+        self.assertIn("Do not perform remote mutations", router)
+        self.assertIn("block `mode=maintenance`", router)
+        self.assertIn("do not skip a mandatory integration barrier", router)
+        self.assertIn("Never write to the public instruction source", router)
+        self.assertIn("PUBLIC_PROJECT_INSTRUCTIONS.md", readme)
+        self.assertIn("PUBLIC_PROJECT_INSTRUCTIONS.md", guide)
+        self.assertIn("Public-reference consumers do not use this onboarding procedure", bootstrap)
+        self.assertIn("YOUR_GITHUB_OWNER/YOUR_KNOTBASE_REPO", personal)
+        self.assertIn("PUBLIC_PROJECT_INSTRUCTIONS.md", personal)
+
     def test_generic_user_scaffold_is_unconfigured(self) -> None:
         config = dict(csv_rows(ROOT / "config/instance.csv")[1:])
         if os.environ.get("GITHUB_REPOSITORY", "").lower() == "dokos-tayos/knotbase":
