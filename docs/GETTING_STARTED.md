@@ -1,8 +1,26 @@
 # Getting started with Knotbase
 
-**From an empty GitHub account and a new ChatGPT Project to a user-controlled knowledge workspace.** No software installation is necessary to read the instructions in ChatGPT, but you need a GitHub repository that the available ChatGPT GitHub integration can read.
+**Two ways to use Knotbase:** read the public library directly without a GitHub account, or optionally create your own instance for persistent knowledge and owner-specific GitHub operations.
 
 > **Choose the right repository type first.** A fork of this **public** repository is also **public** and cannot independently be made private. If you want to store your CV, professional history or other personal records in your Knotbase repository, create an **independent private copy** instead. Never commit secrets or sensitive personal information to the public upstream or a public fork.
+
+## Quick start: no GitHub account, no installation
+
+1. Open [PUBLIC_PROJECT_INSTRUCTIONS.md](../PUBLIC_PROJECT_INSTRUCTIONS.md) and copy the complete text into a normal AI chat or a ChatGPT Project's instructions. No placeholder changes or initialization message are necessary.
+2. Ask a task in natural language or use `#HELP`, `#EXPL Explain entropy`, `#BLOG How compression works`, or another applicable command. For coding, provide the relevant code or an authorized local workspace. The public source is not the coding target.
+3. The assistant reads [the public router](https://raw.githubusercontent.com/DOKOS-TAYOS/knotbase/main/AGENTS.md) and its indexed files using available public web/file access. If that access fails, open the exact requested files in a browser and paste their contents into the conversation. Do not install a connector merely to use the library.
+
+| Task | Public-reference mode |
+| --- | --- |
+| Research, education, blogging, HTML, prompting and drafting | Available with the selected workflow's evidence, approvals and tools |
+| Coding, tests, refactoring and audits | Use supplied files or an authorized local workspace; no GitHub account needed for local phases |
+| CVs, manuscript review and other evidence-dependent drafts | Use task-specific evidence voluntarily supplied, without personal onboarding |
+| Public repository inspection | Only for an explicitly supplied target and accessible public evidence |
+| Remote writes, owner-wide inventory, personal record retrieval or synchronization | Not available in this mode; stop at the required permission or instance boundary |
+
+You may also read and reuse individual modules manually from the [domain index](../info_for_ai/indice_dominios.csv); when following a complete workflow, read its core and indexed dependencies rather than treating an isolated module as the full contract. The same instructions are shared by both modes. No persistent personal data is created by the public-reference instructions.
+
+**The remaining sections describe the optional personal-instance path.** Skip them if you only want the public instruction library.
 
 ## Contents
 
@@ -29,7 +47,7 @@ The upstream distribution is a **public pilot**. Indexed commands exist, but ava
 
 ## 2. Requirements and privacy decisions
 
-You will need:
+For the optional personal-instance path, you will need:
 
 - A GitHub account and permission to create a repository under your account or organization.
 - A ChatGPT account that supports **Projects** and a usable **GitHub connection** in the intended interface.
@@ -78,7 +96,7 @@ Click **Fork** in the public Knotbase repository, choose your account and create
 
 ### Which URL matters?
 
-In every subsequent step, use the exact `owner/repo` of **your own** instance, such as `maria/my-knotbase`. Do **not** point your ChatGPT Project at `DOKOS-TAYOS/knotbase`: that is the shared upstream and not your private instance.
+For the personal-instance steps below, use the exact `owner/repo` of **your own** instance, such as `maria/my-knotbase`. Do **not** point your ChatGPT Project at `DOKOS-TAYOS/knotbase`: that is the shared upstream and not your private instance.
 
 ## 4. Connect GitHub to ChatGPT
 
@@ -215,7 +233,7 @@ There are two distinct questions: **Can this ChatGPT interface write to your Git
 | Symptom | What to check |
 | --- | --- |
 | “AGENTS.md not found” | Project prompt has the **correct `owner/repo`**, GitHub connection authorizes the repo, and the current ChatGPT mode can access GitHub |
-| ChatGPT reads the **public upstream** | Replace the Project instructions placeholder with **your own** repository; start a new chat in the correct Project |
+| ChatGPT reads the **public upstream** in personal-instance mode | Replace the Project instructions placeholder with **your own** repository; start a new chat in the correct Project. In public-reference mode, reading the upstream is intended. |
 | Private repo is inaccessible | GitHub app installation and selected-repository permissions; whether GitHub is supported in the current interface |
 | Bot can read but cannot write | The available ChatGPT GitHub workflow may be read-only, or the account/branch lacks write permission; prepare changes for manual review instead |
 | Missing user facts or empty CV | The public distribution intentionally ships no personal biography; supply evidence and finish the relevant private onboarding |

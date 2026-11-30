@@ -6,7 +6,9 @@ This file describes the **consumer's own installation**. The upstream public Kno
 
 ## Bootstrap trigger
 
-At the start of a newly adopted Knotbase instance, inspect `config/instance.csv`. If `instance_repository` or `github_owner` is empty, perform this bootstrap before selecting owner-specific GitHub commands, reading user facts as verified, or making repository mutations. Ask for the missing values conversationally, one decision at a time; do not guess from the original author's repository or from the currently connected GitHub account.
+Public-reference consumers do not use this onboarding procedure. They may follow the public router directly without a GitHub account, clone, personal records or configured instance. Only activate this procedure when the user explicitly chooses to configure a personal instance or requests an owner-dependent operation in that mode.
+
+At the start of a newly adopted personal Knotbase instance, inspect `config/instance.csv`. If `instance_repository` or `github_owner` is empty, perform this bootstrap before selecting owner-specific GitHub commands, reading user facts as verified, or making repository mutations. Ask for the missing values conversationally, one decision at a time; do not guess from the original author's repository or from the currently connected GitHub account.
 
 1. Ask which **user-owned fork or private instance repository** is the maintained Knotbase (`owner/repo`). It must be a repository the user is authorized to edit. Never default to `DOKOS-TAYOS/knotbase` or `DOKOS-TAYOS/dokos-instructions-knowledge`.
 2. Ask which GitHub owner(s) and actual repositories are in scope. For multi-repository operations, populate and verify the inventory at `info_for_ai/info_user/repositorios_github.csv`, including archived and frozen status. An empty inventory never means “all repositories”.
