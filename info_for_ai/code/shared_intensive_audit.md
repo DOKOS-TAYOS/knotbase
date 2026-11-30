@@ -67,7 +67,7 @@ Workflow-specific compaction defaults:
 
 **Invariant:** Every authorized post-inventory checkpoint reports only the batch just executed since the previous checkpoint plus the minimum remaining-state context needed for the next step.
 
-When `shared_codex_remediation_loop.md` executes several bounded correction units before yielding control, treat the current ChatGPT turn as one checkpoint report. Aggregate only those executed units; do not force one user-facing response or one additional `ok` per correction unit.
+When `shared_codex_remediation_loop.md` executes several bounded correction units before yielding control, treat the current Codex turn as one checkpoint report. Aggregate only those executed units; do not force one user-facing response or one additional `ok` per correction unit.
 
 Start directly with `Resultado:` unless one short sentence is genuinely needed to disambiguate the batch. Then use only the sections that carry material information:
 

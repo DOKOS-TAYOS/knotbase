@@ -39,7 +39,7 @@ Load `peer_review/assessment.md`. Interpret each comment, locate evidence, deter
 
 ### 2. Prepare implementation work
 
-Generate implementation prompts only after assessment and decisions are sufficiently resolved. The peer-review workflow supplies the task-specific payload: repository/commit context, exact reviewer concern and interpretation, bounded implementation objective, relevant evidence, acceptance criteria, validation requirements, dependencies, and any required experiment-code minimalism constraint.
+Carry out approved manuscript and code revisions directly in Codex under the global execution policy. When an implementation prompt is explicitly requested or a necessary context transfer is required, generate it after the necessary assessment and decisions are sufficiently resolved. The peer-review workflow supplies the task-specific payload: repository/commit context, exact reviewer concern and interpretation, bounded implementation objective, relevant evidence, acceptance criteria, validation requirements, dependencies, and any required experiment-code minimalism constraint.
 
 When code and TeX work interact, state the dependency order; normally verified code/experiment evidence precedes manuscript text that depends on it. Generate any prerequisite files completely before handing off their use.
 

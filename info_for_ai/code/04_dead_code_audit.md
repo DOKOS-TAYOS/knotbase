@@ -4,7 +4,7 @@
 
 Use this module to locate unused, duplicated, unnecessarily complex, or redundant code and define the technical cleanup contract while preserving external behavior. Apply `shared_intensive_audit.md` for the shared inventory, coverage, saturation, presentation, and bounded-batch mechanics.
 
-For a direct `#DEAD` invocation, the initial response is the audit inventory. After that inventory, `shared_codex_remediation_loop.md` owns the direct-command `ok` handoff, ChatGPT-first cleanup, minimal Codex handoffs when necessary, remote review, human checkpoints, and completion semantics. The cleanup requirements in this module remain authoritative whether cleanup is executed directly by ChatGPT, delegated narrowly to Codex, or reused by another workflow.
+For a direct `#DEAD` invocation, the initial response is the audit inventory. After that inventory, `shared_codex_remediation_loop.md` owns the direct-command isolated `ok`, Codex-first cleanup, verification, integration, human checkpoints, and completion semantics. This module remains authoritative for the technical cleanup requirements, including when reused by another workflow.
 
 ## Dead-code-specific coverage
 
@@ -51,11 +51,11 @@ Severity:
 
 Follow the shared initial-inventory contract. Cover dead code, duplication, impossible branches, unused dependencies, obsolete configuration, unnecessary abstractions, internal APIs without consumers, redundant tests, and documentation for removed elements. Do not force a finding count or label dynamic, public, reflection-loaded, generated, serialized-compatibility, entry-point, or plugin code as dead without evidence.
 
-For a direct `#DEAD` invocation, do not modify files or remote state after the inventory merely because findings are actionable. Wait for the isolated `ok` defined by `shared_codex_remediation_loop.md`; after that authorization, execute its ChatGPT-first remediation loop and delegate only concrete execution or verification dependencies that meet its Codex handoff criteria.
+For a direct `#DEAD` invocation, do not modify files or remote state after the inventory merely because findings are actionable. Wait for the isolated `ok` defined by `shared_codex_remediation_loop.md`; after that authorization, execute its Codex-first remediation loop end to end.
 
 ## Dead-code cleanup execution contract
 
-Apply this section to every cleanup unit in direct `#DEAD` remediation, whether executed by ChatGPT or delegated to Codex, and whenever another workflow explicitly delegates a bounded dead-code cleanup to this module.
+Apply this section to every cleanup unit in direct `#DEAD` remediation, and whenever another workflow explicitly delegates a bounded dead-code cleanup to this module.
 
 Address the highest-priority sufficiently evidenced open findings first: `CRITICAL`, then `HIGH`, then `MEDIUM`, then `LOW`. A cleanup unit may contain one finding or a small tightly related group that can be reviewed and verified coherently. Do not expand a cleanup unit merely because more findings are available.
 
@@ -74,10 +74,10 @@ When this contract is executed by Codex, the entire authorized cleanup unit must
 
 ## Publication semantics
 
-For a direct `#DEAD` workflow, the isolated `ok` authorizes the ChatGPT-first remediation loop to publish and integrate verified in-scope cleanup through the target repository's authenticated remote when safe. At publication time load `../github/00_core.md`, `../github/indice_github.csv`, and the applicable indexed GitHub integration module. Any delegated Codex step publishes only its verified task state to the current safe work branch or pull request by default, then yields control to ChatGPT for independent remote review.
+For a direct `#DEAD` workflow, the isolated `ok` authorizes the Codex-first remediation loop to publish and integrate verified in-scope cleanup through the target repository's authenticated remote when safe. At publication time load `../github/00_core.md`, `../github/indice_github.csv`, and the applicable indexed GitHub integration module. Publish only verified task state to the current safe work branch or pull request and verify the remote state and checks before integration.
 
 **Invariant:** Direct `#DEAD` publication stops before any remote action that would create material risk, including uncertain removal safety, secret exposure, non-trivial conflicts, unrelated or unreviewable changes, destructive shared-history changes, or required checks that do not support safe integration. A safe reviewable branch or pull request may be published while integration remains blocked.
 
 **Invariant:** When this dead-code cleanup contract is reused by `#FIX`, `#CYCLE`, or another delegating workflow that has not explicitly selected `shared_codex_remediation_loop.md`, do not inherit the direct `#DEAD` remote-publication authorization. Preserve the delegating workflow's own publication envelope. In particular, delegated dead-code cleanup remains local-only when that workflow says so.
 
-For direct `#DEAD`, ChatGPT reviews every returned Codex publication against the current remote state and then resumes direct remediation whenever its available tools are sufficient.
+For direct `#DEAD`, resume remediation after verifying integration of each independent cleanup unit under the shared loop.

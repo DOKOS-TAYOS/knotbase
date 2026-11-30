@@ -8,7 +8,7 @@ This workflow is for structural quality problems that are not primarily correctn
 
 `#REFAC` remains the direct bounded-refactoring workflow. `#REFACT` is the audit-first workflow defined here.
 
-For a direct `#REFACT` invocation, the initial response is the audit inventory. After that inventory, `shared_codex_remediation_loop.md` owns the direct-command `ok` handoff, ChatGPT-first refactoring, minimal Codex handoffs when necessary, remote review, human checkpoints, and completion semantics. The refactoring requirements in this module remain authoritative whether work is executed directly by ChatGPT or delegated narrowly to Codex.
+For a direct `#REFACT` invocation, the initial response is the audit inventory. After that inventory, `shared_codex_remediation_loop.md` owns the direct-command isolated `ok`, Codex-first refactoring, verification, integration, human checkpoints, and completion semantics. This module remains authoritative for the technical work requirements, including when reused by another workflow.
 
 ## Core contract
 
@@ -119,13 +119,13 @@ Do not preserve or introduce several layers of fallback, validation, exception t
 
 **Invariant:** In the direct continuation of the same `#REFACT` audit, a user response consisting only of `ok`, case-insensitively and ignoring surrounding whitespace, activates `shared_codex_remediation_loop.md` for the current actionable refactoring inventory.
 
-The isolated `ok` authorizes ChatGPT to apply, verify, and safely publish in-scope behavior-preserving refactors under this module until the stopping criterion is reached, a human decision is required, a human checkpoint is prudent, or a concrete execution or verification dependency is better delegated to Codex. It does not authorize public-contract changes, unrelated cleanup, speculative architecture, or unjustified dependency expansion.
+The isolated `ok` authorizes Codex to apply, verify, and safely publish in-scope behavior-preserving refactors under the shared loop until its stopping criterion or checkpoint is reached. It does not authorize public-contract changes, unrelated cleanup, speculative architecture, or unjustified dependency expansion.
 
 Do not load GitHub integration during the inventory-only first turn. After the isolated `ok`, load the indexed GitHub integration responsibility only when remote mutation or verification actually begins.
 
 ## Refactoring correction execution contract
 
-Apply this section to every correction unit in direct `#REFACT` remediation, whether executed by ChatGPT or delegated to Codex.
+Apply this section to every correction unit in direct `#REFACT` remediation.
 
 For each correction unit:
 
@@ -148,7 +148,7 @@ When this contract is executed by Codex, the entire delegated unit must run in t
 
 For direct `#REFACT`, the post-inventory isolated `ok` authorizes routine safe remote publication and integration of verified in-scope refactors under `shared_codex_remediation_loop.md`. Reuse an existing safe task branch or pull request when appropriate; otherwise publish through the repository's normal GitHub flow.
 
-Any delegated Codex step publishes only the verified task-related state needed for ChatGPT to review and continue. ChatGPT independently verifies the remote diff and checks before integrating or advancing.
+Publish only verified task-related state. Codex verifies the remote diff and current checks before integrating or advancing under the shared loop.
 
 This direct remote-publication authorization does not transfer to `#REFAC` or to another workflow that reuses this module without explicitly selecting the shared remediation loop.
 

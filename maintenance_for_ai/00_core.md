@@ -19,6 +19,10 @@ Carga este archivo antes del procedimiento específico seleccionado por `indice_
 
 **Invariant:** Maintenance writes are restricted to the user-authorized instance or private knowledge repository selected in `config/instance.csv`, after verification of actual access and scope. The public upstream is not a destination for personal records. If the instance, owner, storage or permissions are unresolved, stop before writing. Any synchronization of external project-instruction mirrors is conditional on an explicit existing target contract; never guess that an original-owner mirror applies.
 
+## Sincronización de instrucciones de proyecto
+
+**Invariant:** Cuando una tarea cambie las instrucciones de proyecto de una instancia de Knotbase, actualiza también su `PROJECT_INSTRUCTIONS.md` si es el espejo autorizado del texto vigente. Verifica que ambos contenidos estén sincronizados. Si no puedes leer o modificar las instrucciones vigentes, no actualices el espejo a ciegas: informa del bloqueo. Conserva los marcadores de configuración y las reglas de privacidad del upstream público.
+
 ## Logbook de mantenimiento
 
 **Invariant:** Toda tarea que modifique la instancia configurada debe dejar una entrada en el logbook antes de considerarse cerrada. Cuando haya habido mutaciones, abre `logbook/CONTRACT.md` al final de la tarea y sigue su contrato: registra una unidad lógica de trabajo en el archivo diario usando hora `Europe/Madrid`, identifica el origen real, referencia los commits materiales y PR aplicables, conserva las decisiones relevantes y registra únicamente validaciones realmente ejecutadas.
@@ -38,7 +42,7 @@ Los archivos diarios son la fuente de verdad. Regenera los índices derivados co
 
 ## Cambios de instrucciones orientadas a Codex
 
-Cuando una instrucción se use principalmente con Codex, intenta reducir exploración y consumo innecesario: mueve a ChatGPT la investigación, aclaración de requisitos, decisiones de arquitectura y preparación del prompt cuando hacerlo permita entregar a Codex un objetivo acotado, rutas relevantes, restricciones resueltas, comandos de verificación y criterios de aceptación. No añadas pasos previos si no reducen trabajo real.
+Aplica el criterio Codex-first y la selección conjunta de modelo y razonamiento de `AGENTS.md`. Codex realiza el análisis, diseño, implementación y verificación en el mismo contexto; evita el trabajo previo en ChatGPT y las transferencias obligatorias por ahorro de cuota. Reutiliza decisiones y evidencia ya disponibles, acota la exploración a lo necesario y conserva los controles de calidad y autorización.
 
 **Invariant:** Toda instrucción, prompt, workflow o procedimiento destinado a ejecutar trabajo con Codex debe asumir ejecución sin subagentes y, cuando genere texto que vaya a pegarse en Codex, debe indicarlo explícitamente en ese texto. No introduzcas ni recomiendes subagentes, agentes paralelos, agentes en segundo plano, pools de agentes ni delegación equivalente, ni hagas que el usuario tenga que habilitarlos.
 

@@ -75,7 +75,7 @@ For all three files, exact source-text substitution and full-text target compari
 - Exact privacy substitution: canonical line 38, replace the **single possessive occurrence of the private original owner's first name**, leaving every surrounding character unchanged, with `the user's`. The public ledger redacts the removed private given name; the complete exact textual diff is reproducible using the recorded canonical source hash under authorized DIK access.
 - Verification: applying exactly this one substitution to the source text yields the entire published blob with no additional differences. All original instructions, dependency paths, procedure ordering and conditional behavior remain intact.
 - Rationale: make the hard-coded personal owner reference neutral without redefining the original Codex-prompt workflow.
-- Outstanding portability limitation: references to the original `dokos-instructions-knowledge` checkout and Dokos Knowledge remain literal because changing them could change dependency behavior. Migration of the global Knotbase runtime and any configuration of this dependency require separate review; no runtime portability is claimed.
+- Portability refresh (2026-11-30): the module now resolves a user-authorized Knotbase instance or checkout, never assumes a fixed original-owner path, and consumes instructions read-only through its indexed router. Runtime portability still requires actual consumer verification.
 
 ## Blog writing domain
 

@@ -2,7 +2,7 @@
 
 This note records the **scoped public routing adaptation** enabled by the Knotbase root `AGENTS.md`. The private source DIK is unchanged. The public router is a selected-subset instructional contract, not a complete or verbatim copy of the DIK global contract and not a standalone command-executing application.
 
-## Canonical source trace
+## Canonical source trace (historical migration checkpoint)
 
 | Public path | Canonical DIK Git blob SHA | Public Git blob SHA | Manifest status |
 |---|---|---|---|
@@ -104,3 +104,12 @@ A public upstream checkout and a private installed fork have different privacy o
 ## Portable owner-scoped registration
 
 The source registry has 65 commands. Knotbase now indexes 64, excluding the private-recipient-specific `#NOAH`. The original 52 public command rows are preserved; twelve owner-dependent rows adapt original private owner and publication targets to explicit instance configuration. No personal records or configured GitHub owners are distributed. A public command registration is not a consumer runtime test or authorization to mutate upstream; empty profile and repository inventory must fail closed. Maintenance checks now use `maintenance_for_ai/validation/validate.py` on the exact configured target tree.
+
+
+## Codex-first instruction refresh (2026-11-30)
+
+The published instruction set now adopts the upstream Codex-first execution policy, optimizing total shared quota instead of moving technical reasoning to ChatGPT solely to save Codex quota. The global router owns the model/effort selection contract and universal Codex-prompt gate. Prompting resolves the current user's authorized Knotbase instance rather than assuming a private source checkout.
+
+The four direct intensive audits retain their inventory-only first turn and isolated `ok` authorization. Their correction loop now executes end to end in Codex by default, with single-agent execution, evidence, current-head CI and the integration barrier preserved. `#CYCLE` remains the only explicitly selected exception. The four registry rows, shared code contracts and index, and affected manuscript review workflows are aligned with the new policy. The CV voice rule is generalized without adopting owner-specific templates or facts. Maintenance retains private-instance gates and records the generalized project-instruction mirror and verified publication-date rules.
+
+The 64-command registry, owner-scoped adaptations, phase gates and 153-record source ledger are preserved. The current source hashes are in `manifests/source_parity.csv`; the earlier table records historical migration hashes, not the current snapshot. The owner-specific catalog renames in the private source are intentionally not migrated. No personal records, upstream private checkout dependency or excluded command is introduced. Structural tests include exact source-blob verification for the refreshed verbatim modules and assertions covering the new audit authorization and prompting rules; this does not establish consumer runtime parity.

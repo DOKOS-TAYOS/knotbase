@@ -4,7 +4,7 @@
 
 Use this module to evaluate a repository for meaningful performance improvements and define the technical optimization contract for later remediation. Apply `shared_intensive_audit.md` for the shared inventory, coverage, saturation, presentation, and bounded-batch mechanics.
 
-For a direct `#OPT` invocation, the initial response is the audit inventory. After that inventory, `shared_codex_remediation_loop.md` owns the direct-command `ok` handoff, ChatGPT-first optimization, minimal Codex handoffs when representative execution is necessary, remote review, human checkpoints, and completion semantics. The measurement and optimization requirements in this module remain authoritative whether work is executed directly by ChatGPT, delegated narrowly to Codex, or reused by another workflow.
+For a direct `#OPT` invocation, the initial response is the audit inventory. After that inventory, `shared_codex_remediation_loop.md` owns the direct-command isolated `ok`, Codex-first optimization, verification, integration, human checkpoints, and completion semantics. This module remains authoritative for the technical work requirements, including when reused by another workflow.
 
 This workflow targets execution time, latency, throughput, memory use, allocation pressure, I/O cost, and other measurable resource bottlenecks that matter under realistic supported workloads. It does not authorize behavior changes merely to obtain better benchmark numbers.
 
@@ -83,11 +83,11 @@ If a reliable baseline cannot be obtained for a suspected bottleneck, report it 
 
 The audit reaches its stopping condition when the shared coverage and saturation passes reveal no remaining meaningful measured optimization opportunities or materially supported candidates under realistic supported workloads, or when remaining opportunities require product-level tradeoffs, architectural changes, unavailable hardware/data, or measurement conditions that cannot be established safely.
 
-For a direct `#OPT` invocation, do not modify files or remote state after the inventory merely because findings are actionable. Wait for the isolated `ok` defined by `shared_codex_remediation_loop.md`; after that authorization, execute its ChatGPT-first remediation loop. Delegate only the minimum concrete benchmark, reproduction, fine-tuning, or other execution dependency that cannot be established reliably with ChatGPT's available tools and remote CI.
+For a direct `#OPT` invocation, do not modify files or remote state after the inventory merely because findings are actionable. Wait for the isolated `ok` defined by `shared_codex_remediation_loop.md`; after that authorization, execute its Codex-first remediation loop end to end, including representative local benchmarks and verification when required.
 
 ## Performance correction execution contract
 
-Apply this section to every correction unit in direct `#OPT` remediation, whether executed by ChatGPT or delegated to Codex, and whenever another workflow explicitly delegates a bounded performance correction to this module.
+Apply this section to every correction unit in direct `#OPT` remediation, and whenever another workflow explicitly delegates a bounded performance correction to this module.
 
 A correction unit should contain one measured performance finding or a small group of tightly related measured findings that can be reviewed and verified coherently. A `requires validation` candidate must first obtain a reliable baseline and become actionable before production code is changed for it. Prefer the highest-priority safely actionable findings first: `HIGH`, then `MEDIUM`, then `LOW`.
 
@@ -131,4 +131,4 @@ When the enclosing workflow authorizes remote publication, load `../github/00_co
 
 A safe reviewable pull request may be published without merge when verification is incomplete but the isolated change is useful for review. Never bypass protections, force shared history merely to complete a correction, expose sensitive data, or include unrelated work.
 
-For direct `#OPT`, `shared_codex_remediation_loop.md` authorizes ChatGPT to publish and integrate verified measured optimizations directly when safe. Any delegated Codex step must publish its verified task state when safe, return the resulting identifiers and before/after evidence, and yield control to ChatGPT for independent remote review before remediation continues.
+For direct `#OPT`, `shared_codex_remediation_loop.md` authorizes Codex to publish and integrate verified measured optimizations when safe. Verify the current remote state, checks and before/after evidence before integration or advancement.

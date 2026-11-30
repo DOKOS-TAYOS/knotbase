@@ -12,7 +12,7 @@ The iterative states are:
 
 1. `batch proposal` / `awaiting approval`;
 2. `approved batch execution`;
-3. `awaiting Codex evidence` when code work exists;
+3. `awaiting verified experiment evidence` when code work exists;
 4. `batch completion`.
 
 An isolated `ok` has state-dependent meaning:
@@ -52,8 +52,8 @@ Stop after the proposal and wait for approval.
 
 After approval, partition selected items into:
 
-- unblocked `ChatGPT/TeX` work;
-- `Codex/code` work;
+- unblocked `TeX` work;
+- `Code` work;
 - TeX work blocked on verified code/experiment evidence.
 
 Execute independent TeX work without waiting for unrelated code work. For `Mixed` items, never write numerical results, interpretations, figures, tables, or claims until the required evidence has been verified.
@@ -66,27 +66,19 @@ Preserve unaffected wording and structure; avoid opportunistic prose polishing, 
 
 If the approved batch changes compiled manuscript content, load `peer_review/visual_diff.md` at that stage only. Apply its rendering contract with one PAPERFIT-specific baseline: compare the manuscript state at the start of the approved batch against the final revised state. Keep that baseline immutable through the batch and maintain one cumulative diff if TeX changes occur both before and after code work.
 
-### Codex/code work
+### Code work
 
 When approved items require scientific experiment code, load `../code/experimental_scientific_code.md` only then and preserve its minimalism contract.
 
-Whenever an execution package for Codex is needed, follow the global Codex-prompt gate directly: load `../prompting/00_core.md`, `../prompting/indice_prompting.csv`, and the indexed Codex target module `../prompting/01_codex_prompt_generation.md`. Do not route through the compatibility router and do not recreate prompt-count, ZIP, model/reasoning, no-subagents, or generic report-format rules here.
+Execute approved manuscript and code work in the same Codex context by default under the global Codex-first contract. Preserve the approved `PF-###` scope, scientific objective, dependencies, acceptance criteria and experiment/test/validation requirements. Commit and push verified code changes to a safe work branch when authorized and available, with **no merge**.
 
-Supply prompting with only the PAPERFIT-specific execution context it needs:
+If an execution package for Codex is explicitly requested or a necessary context transfer is required, follow the global Codex-prompt gate: load `../prompting/00_core.md`, `../prompting/indice_prompting.csv`, and `../prompting/01_codex_prompt_generation.md`. Do not route through the compatibility router or duplicate prompting rules.
 
-- approved `PF-###` items and explicit exclusion of unapproved backlog work;
-- resolved scientific objective and dependency context;
-- relevant repository evidence and paths already established;
-- concrete acceptance criteria and experiment/test/validation requirements;
-- authorization to commit and push verified code changes to a safe work branch when remote publication is available, with **no merge**.
+### Verify code and experiment evidence
 
-Execute at most one Codex stage at a time. A packaged later stage is not evidence that an earlier one succeeded.
+Inspect actual repository state, commits, artifacts, tests and experiment evidence before accepting the approved items and criteria. Do not treat an execution report as proof when direct verification is available.
 
-### Verify Codex evidence
-
-When Codex output returns, inspect enough of the actual repository, commit, artifacts, tests, or experiment evidence to determine whether the approved items and acceptance criteria were satisfied; do not accept the report at face value when direct verification is available.
-
-If work is incomplete, incorrect, or insufficiently validated, generate the smallest corrective Codex package that remains within the same approved `PF-###` items and criteria. No new `ok` is needed for such a correction. Require a new proposal and approval if the remedy would add a backlog item, materially change the approved scientific work, or introduce a different experiment family.
+Correct incomplete, incorrect or insufficiently validated work directly within the same approved `PF-###` items and criteria. No new `ok` is needed for such a correction. Require a new proposal and approval if the remedy would add a backlog item, materially change the approved scientific work, or introduce a different experiment family.
 
 Do not mark a code-dependent item complete until its relevant evidence is verified.
 
@@ -108,4 +100,4 @@ Report concisely:
 
 Do not repeat unchanged backlog items or earlier diagnosis. State that the batch is complete; a later isolated `ok` prepares the next proposal only and does not auto-execute it.
 
-Across batches, preserve stable identifiers/status, do not silently reopen completed items without new material evidence, never merge Codex work branches, never submit/contact the journal, and do not broaden the paper's central topic, objective, core contribution, or research programme.
+Across batches, preserve stable identifiers/status, do not silently reopen completed items without new material evidence, never merge code work branches, never submit/contact the journal, and do not broaden the paper's central topic, objective, core contribution, or research programme.
