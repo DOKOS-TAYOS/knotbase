@@ -1,0 +1,27 @@
+name: Feature request
+description: Suggest an improvement to Knotbase.
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep examples generic and suitable for public release. Do not include private personal knowledge or confidential instructions.
+  - type: textarea
+    id: need
+    attributes:
+      label: What need should this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to see?
+      description: Describe the expected behavior or instruction workflow.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
