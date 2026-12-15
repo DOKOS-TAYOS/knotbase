@@ -9,7 +9,7 @@ Bug audit,code/03_bug_audit.md,Evidence-led defect inventory with correction req
 Dead-code audit,code/04_dead_code_audit.md,Safe dead-code inventory and cleanup requirements consumed by the direct Codex remediation loop or delegated correction workflows,instruction,active,en
 Readable refactoring,code/05_readable_refactoring.md,Internal maintainability improvements that preserve external behavior,instruction,active,en
 Cyclic agent workflow,code/06_cyclic_agent_workflow.md,Independent evaluation and bounded correction batches,instruction,active,en
-Documentation update,code/07_documentation_update.md,Repository documentation for use maintenance algorithms and reproducibility,instruction,active,en
+Documentation update,code/07_documentation_update.md,Operational README with copyable commands for setup use maintenance and reproducibility,instruction,active,en
 Integration preparation,code/08_integration_preparation.md,Local technical verification before routing remote work to GitHub,instruction,active,en
 Performance audit,code/09_performance_audit.md,Measured performance inventory with optimization and measurement requirements consumed by the direct Codex remediation loop,instruction,active,en
 Apply selected findings,code/10_apply_findings.md,Apply only selected prior findings by delegating bug and dead-code corrections to their existing post-inventory contracts,instruction,active,en
