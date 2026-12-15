@@ -12,6 +12,8 @@ When the selected workflow is the bug audit, dead-code audit, performance audit,
 
 When generated or modified code is scientific or research code whose primary purpose is experimental execution, inspection, or reproduction rather than production/application software, also load `experimental_scientific_code.md` before designing or changing that code.
 
+**Default:** When creating or documenting a repository, or changing its installation, configuration, commands, user-facing behavior or deployment, load the indexed `07_documentation_update.md` module and apply its operational README standard to the affected flows. Review the existing README even if the primary task is implementation rather than documentation; do not rewrite unrelated documentation or expand mutation authorization.
+
 ## Codex execution model
 
 Apply the Codex-first development and model-selection contract in `AGENTS.md`. Perform the complete technical task in the same Codex context by default; do not split reasoning, implementation and verification across ChatGPT and Codex to save quota.
