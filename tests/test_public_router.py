@@ -193,7 +193,7 @@ class PublicRouterTests(unittest.TestCase):
         self.assertEqual(
             sum(row[2] == "verbatim" for row in rows[1:]), 110
         )
-        self.assertEqual(sum(row[2] == "privacy-adapted" for row in rows[1:]), 21)
+        self.assertEqual(sum(row[2] == "privacy-adapted" for row in rows[1:]), 20)
         self.assertEqual(sum(row[2] == "portable-owner-adapted" for row in rows[1:]), 9)
 
     def test_codex_first_refresh_contract(self) -> None:

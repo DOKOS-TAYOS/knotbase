@@ -60,6 +60,12 @@ A fork of this public repository remains public. Use it for public material and 
 
 Never commit credentials, tokens, or private personal information to the public upstream or a public fork. See the [Getting started privacy guidance](docs/GETTING_STARTED.md#2-requirements-and-privacy-decisions) and [bootstrap contract](BOOTSTRAP.md).
 
+## Repository documentation standard
+
+When creating, updating or documenting a repository, make its README a practical first-use guide: clear prerequisites, navigation by user goal, independently copyable command blocks, exact setup and usage order, expected results and verification. Keep advanced details in linked documentation and preserve security and authorization boundaries for optional remote access.
+
+The indexed [operational README standard](info_for_ai/code/07_documentation_update.md#operational-readme-standard) applies to relevant code workflows, including user-facing changes. It adapts to applications, libraries, research code and GUI-only projects without inventing irrelevant commands.
+
 ## Documentation
 
 | Guide | Purpose |
