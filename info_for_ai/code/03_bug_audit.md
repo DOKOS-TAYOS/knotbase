@@ -83,8 +83,6 @@ For each corrected finding:
 
 Track each finding as `open`, `fixed`, `not reproducible`, `accepted`, or `requires decision`. Do not claim a finding is fixed merely because the implementation looks plausible.
 
-When this contract is executed by Codex, the entire authorized correction unit must run in the same Codex agent. Do not spawn or delegate to corrector subagents, parallel agents, background agents, agent pools, or equivalent delegated workers. The only exception is an independently activated `#CYCLE` workflow under its own contract.
-
 ## Remote publication and integration for authorized bug corrections
 
 When the enclosing workflow authorizes remote publication, verified bug corrections follow routine remote publication and integration through the repository's normal policy. Load [../github/00_core.md](../github/00_core.md), [../github/indice_github.csv](../github/indice_github.csv), and [../github/01_integration_and_publication.md](../github/01_integration_and_publication.md) only when publication or remote verification actually begins, then publish through the target repository's standard GitHub flow.

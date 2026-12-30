@@ -14,12 +14,6 @@ Synthesize the user's objective, requirements, established decisions, relevant e
 
 Prefer a single coherent task in the same Codex context; separate stages or add a support ZIP only when the shared delivery-shape criteria justify it. Reuse accessible instructions and established evidence without requiring rediscovery or copying unrelated context. Keep the prompt operational, concise and self-contained.
 
-## Single-agent execution
-
-**Invariant:** Every prompt or stage whose target is Codex must explicitly instruct Codex to work without subagents. State that it must not spawn, invoke, delegate to, or rely on subagents, parallel agents, background agents, agent pools, or equivalent delegated agent workers, and that the user must not be asked to enable them.
-
-The sole exception is a prompt whose explicit task is to execute the repository's `#CYCLE` workflow. Only in that case may the prompt permit subagents according to the loaded cyclic-workflow contract.
-
 ## Local Knotbase instruction reuse
 
 **Default:** When a Codex task materially benefits from Knotbase instructions, prefer reusing the current user's authorized Knotbase instance or local checkout instead of duplicating its instructions in the prompt or a support ZIP.

@@ -17,6 +17,8 @@ If `target` is not one of those two values, return the canonical command usage w
 
 **Invariant:** Treat the current conversation as working context for the prompt package. Resolve references such as “what we discussed”, “the method above”, or “implement this” from the relevant established discussion before drafting.
 
+Preserve the task's established authorization and any pending approval gates when handing off or dividing work into stages. Carry authorization through the routine steps it covers.
+
 1. Extract only context that materially affects the requested task: objective, established decisions, technical conclusions, definitions, constraints, interfaces, repository or file references, examples, edge cases, expected outputs, and unresolved limitations.
 2. Give precedence to the latest explicit user instruction when it conflicts with earlier discussion.
 3. Synthesize the useful state. Do not paste or summarize the conversation turn by turn.
@@ -49,6 +51,12 @@ When a ZIP is justified:
 - if a prompt depends on bundle files, name those files explicitly in the prompt;
 - prefer pointing to an already accessible repository file or source over copying it into the ZIP when copying adds no execution value;
 - never include secrets, unrelated conversation history, or unsupported personal/private data.
+
+## Subagent policy
+
+**Invariant:** Every Chat or Codex prompt or stage must preserve the subagent policy in `AGENTS.md`. Refer to it when the target can load it. For a self-contained prompt, include the single-coordinator default, explicit GPT-6 Luna selection, and a maximum of four launches by the coordinator across the task. Limit delegation to reliable, bounded, high-volume work with minimal context and concise evidence. Require lower expected total consumption including delegated work, coordination, verification and likely rework, or materially faster parallel work at approximately equal or lower consumption. Count initial instructions and context as part of the subagent's input. Direct the target to continue alone when it cannot ensure Luna or when the cost or reliability criteria are uncertain.
+
+For self-contained prompts, also carry forward the default to start with a fresh context and reference accessible sources by path and section. Use a fresh context for independent checks. Reuse an existing subagent only for a concrete, cost-effective follow-up that depends on its retained context. Pass only the new assignment and relevant changes.
 
 ## Length discipline
 

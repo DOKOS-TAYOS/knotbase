@@ -142,8 +142,6 @@ For each correction unit:
 
 A correction unit should remain small enough to review independently and revert without disentangling unrelated refactors. Reject or revert an attempt when it makes behavior less clear, materially worsens performance without authorization, changes public contracts, adds unjustified abstractions, or cannot be verified with sufficient confidence.
 
-When this contract is executed by Codex, the entire delegated unit must run in the same Codex agent. Do not spawn or delegate to subagents, parallel agents, background agents, agent pools, or equivalent delegated workers.
-
 ## Remote publication for direct `#REFACT`
 
 For direct `#REFACT`, the post-inventory isolated `ok` authorizes routine safe remote publication and integration of verified in-scope refactors under `shared_codex_remediation_loop.md`. Reuse an existing safe task branch or pull request when appropriate; otherwise publish through the repository's normal GitHub flow.

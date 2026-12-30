@@ -4,20 +4,20 @@
 
 Use this module together with another `code/` module when iterative improvement through independent assessment and correction batches is requested. It does not replace safety rules, human review, or Git protections.
 
-**Invariant:** This workflow is the sole exception to the Codex single-agent rule in `00_core.md`. When and only when `#CYCLE` actively selects this module, subagents may be used for the roles defined below. Do not generalize this permission to the underlying BUG or DEAD workflow when it is run without `#CYCLE`, and do not use subagents outside the bounded cyclic roles defined here.
+**Invariant:** Apply the subagent policy in `AGENTS.md` across the whole cycle. The coordinator owns all roles and may delegate only bounded parts that meet that policy.
 
 ## Roles
 
-- **Evaluator agent:** inspects the current state, applies the selected module, and produces a prioritized evidence-backed report. For every `MEDIUM` or `LOW` finding, it must state whether correction is recommended in the current cycle and briefly justify that recommendation. It does not make fixes during evaluation.
-- **Corrector subagents:** receive only their relevant findings and fix independent batches with tests and diff review. They do not redefine evaluation criteria.
-- **New evaluator:** runs the next audit from clean context without previous reports or applied solutions. It may read the repository and selected module but not earlier diagnoses, reducing confirmation bias.
+- **Evaluation:** inspect the current state, apply the selected module, and produce a prioritized evidence-backed report before making fixes. For every `MEDIUM` or `LOW` finding, state whether correction is recommended in the current cycle and briefly justify the recommendation.
+- **Correction:** fix each independent batch with tests and diff review under the established evaluation criteria. Share only relevant findings with any eligible subagent assigned to a batch.
+- **Reevaluation:** assess the integrated state against the same criteria using fresh repository evidence. When an eligible subagent can independently verify a bounded finding, give it a fresh context with only the repository scope and criteria. If the coordinator reevaluates directly, verify against the current files and test results before comparing with the earlier diagnosis.
 
 ## Cycle
 
-1. Run the evaluator and retain its report for traceability.
-2. Split all `CRITICAL` and `HIGH` findings, together with every `MEDIUM` or `LOW` finding that the evaluator recommends correcting in the current cycle, into non-overlapping batches. Assign each batch to a new corrector whose context is limited to the repository, module rules, and assigned findings.
+1. Evaluate the current state and retain the report for traceability.
+2. Split all `CRITICAL` and `HIGH` findings, together with every `MEDIUM` or `LOW` finding that the evaluator recommends correcting in the current cycle, into non-overlapping batches. Execute eligible independent work under the subagent policy and handle the remaining batches directly.
 3. Integrate only changes that pass relevant tests and conflict review.
-4. Run a new clean evaluator on the integrated state.
+4. Reevaluate the integrated state.
 5. Stop when the new evaluation contains no `CRITICAL` or `HIGH` findings and no `MEDIUM` or `LOW` findings recommended for correction in the current cycle. Otherwise continue with another batch. Never exceed ten correction batches; at the limit, deliver the residual report and request a human decision.
 
 ## Coordination rules

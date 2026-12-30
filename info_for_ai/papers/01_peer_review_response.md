@@ -43,7 +43,7 @@ Carry out approved manuscript and code revisions directly in Codex under the glo
 
 When code and TeX work interact, state the dependency order; normally verified code/experiment evidence precedes manuscript text that depends on it. Generate any prerequisite files completely before handing off their use.
 
-Whenever text will be sent to Codex, follow the global Codex-prompt gate: load `../prompting/00_core.md`, `../prompting/indice_prompting.csv`, and the indexed Codex target module. Prompt packaging, model/reasoning recommendation, no-subagents wording, ZIP decisions, and generic Codex report requirements belong there and must not be reimplemented in this workflow.
+Whenever text will be sent to Codex, follow the global Codex-prompt gate: load `../prompting/00_core.md`, `../prompting/indice_prompting.csv`, and the indexed Codex target module. Keep prompt packaging, model and reasoning recommendations, subagent guidance, ZIP decisions, and generic Codex report requirements in that prompting contract.
 
 Every TeX implementation prompt that changes compiled PDF content must require the visual diff defined in `peer_review/visual_diff.md`.
 

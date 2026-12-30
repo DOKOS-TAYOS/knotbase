@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 AI = ROOT / "info_for_ai"
 EXPECTED_COMMANDS = ("#HELP", "#PROMPT", "#PAPSYNC", "#CVSYNC", "#REPOSYNC", "#KBCHK", "#DEP", "#SEC", "#SHIP", "#CLEAN", "#RUNS", "#PR", "#CI", "#RELEASE", "#ISSUE", "#SYNC", "#TRIAGE", "#BITACORA", "#DEEP", "#LIT", "#SOTA", "#READ", "#PAPER", "#ARG", "#PROOF", "#OPP", "#REV", "#COM", "#DIFF", "#RESP", "#RESUB", "#JOURNAL", "#PAPERFIT", "#INIT", "#IDENT", "#ASSESS", "#BUG", "#OPT", "#DEAD", "#TEST", "#REPRO", "#FIX", "#CYCLE", "#REFAC", "#REFACT", "#DOC", "#READY", "#EXPL", "#NOTES", "#VIDEO", "#CLASS", "#TFG", "#TFM", "#BLOG", "#HTML", "#CV", "#CVEDIT", "#MAIL", "#LINKEDIN", "#CONTACT", "#DELIVER", "#REC", "#BIO", "#ME")
 EXPECTED_SOURCE = {
-    "AGENTS.md": ("26be6cac7e007cad514a790ef4c40eaf22ebcf60", "public-routing-adapted"),
+    "AGENTS.md": ("9dbb0a5e0ff5f2810fbac4a3a98d2d0620be69f4", "public-routing-adapted"),
     "info_for_ai/indice_dominios.csv": ("c5a3b7cb29e83719dd8303e1f4f93dde04e7692f", "public-routing-adapted"),
     "info_for_ai/comandos.csv": ("44b4ff0aa468f31b2c3ee13843d4c77e3e4ef6f8", "public-subset-adapted"),
     "info_for_ai/comandos_lookup.csv": ("890701beb36f8a4ed80437341f16a080f1cd26aa", "public-routing-adapted"),
@@ -71,6 +71,20 @@ class PublicRouterTests(unittest.TestCase):
         self.assertIn(": ", summary)
         named = tuple(piece.strip("`") for piece in summary.split(": ", 1)[1].split(". Its exact rows", 1)[0].replace(" and ", ", ").split(", "))
         self.assertEqual(named, EXPECTED_COMMANDS)
+
+    def test_optional_slash_prefix_is_bounded_to_command_recognition(self) -> None:
+        router = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        for marker in (
+            r"treat `/#NAME` and `\#NAME` as `#NAME`",
+            "ignoring exactly one leading slash or backslash",
+            "for detection and lookup only",
+            "again to the first token of the remainder after consuming a modifier",
+            "including the conflicting-modifier check",
+            "Keep command arguments unchanged; do not normalize other tokens",
+        ):
+            self.assertIn(marker, router)
+        self.assertLess(router.index("ignoring exactly one leading slash or backslash"),
+                        router.index("If the first token of a trimmed message"))
 
     def test_unregistered_command_summary_matches_registry(self) -> None:
         router = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
@@ -217,7 +231,22 @@ class PublicRouterTests(unittest.TestCase):
         self.assertIn("Local Knotbase instruction reuse", prompting)
         self.assertIn("authorized Knotbase instance", prompting)
         self.assertNotIn("dokos-instructions-knowledge", prompting)
-        self.assertIn("without subagents", prompting)
+        self.assertNotIn("without subagents", prompting)
+        self.assertNotIn("## Single-agent execution", prompting)
+        self.assertIn("## Cost-controlled subagents in ChatGPT and Codex", router)
+        self.assertIn("GPT-6 Luna (`gpt-6-luna`) for every subagent", router)
+        self.assertIn("maximum of four per task across all phases", router)
+        self.assertIn("Before assigning an initial task or follow-up", router)
+        self.assertIn("Reuse an existing subagent within the same task only", router)
+        self.assertIn("Continue alone if the current account", router)
+        self.assertNotIn("sole code-workflow exception", router)
+        shared = (AI / "prompting/00_core.md").read_text(encoding="utf-8")
+        self.assertIn("Every Chat or Codex prompt or stage must preserve the subagent policy", shared)
+        self.assertIn("maximum of four launches by the coordinator", shared)
+        self.assertIn("Use a fresh context for independent checks", shared)
+        for path in ("code/00_core.md", "code/06_cyclic_agent_workflow.md"):
+            self.assertIn("Apply the subagent policy", (AI / path).read_text(encoding="utf-8"))
+        self.assertIn("Aplica la política de subagentes", (ROOT / "maintenance_for_ai/00_core.md").read_text(encoding="utf-8"))
         records = {row[0]: row[1:] for row in csv_rows(ROOT / "manifests/source_parity.csv")[1:]}
         for relative in (
             "info_for_ai/code/shared_intensive_audit.md",

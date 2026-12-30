@@ -36,6 +36,13 @@ def read_csv(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(stream))
 
 
+def recognition_token(token: str) -> str:
+    """Ignore exactly one escape prefix for compact-token recognition only."""
+    if token.startswith(("/#", "\\#")):
+        return token[1:]
+    return token
+
+
 def resolve_command(message: str) -> Decision:
     """Resolve a compact command from the *real* registry; never infer semantics."""
     text = message.strip()
@@ -43,15 +50,15 @@ def resolve_command(message: str) -> Decision:
         raise RoutingError("Empty input")
     parts = text.split(maxsplit=1)
     modifier = None
-    if parts[0].upper() in MODIFIERS:
-        modifier = parts[0].upper()
+    if recognition_token(parts[0]).upper() in MODIFIERS:
+        modifier = recognition_token(parts[0]).upper()
         if len(parts) != 2:
             raise RoutingError("Missing content after length modifier")
         text = parts[1]
         parts = text.split(maxsplit=1)
-        if parts[0].upper() in MODIFIERS:
+        if recognition_token(parts[0]).upper() in MODIFIERS:
             raise RoutingError("Conflicting length modifiers")
-    token = parts[0]
+    token = recognition_token(parts[0])
     if not re.fullmatch(r"#[A-Za-z][A-Za-z0-9_]*", token):
         raise RoutingError("Not a compact-command invocation")
     name = token.upper()
@@ -312,6 +319,28 @@ class PublicRouterScenarioTests(unittest.TestCase):
         self.assertEqual(result.modifier, "#LONG")
         self.assertIn("; nivel introductorio\nSin imágenes", result.argument)
         self.assertEqual(resolve_command("#medium #cv Contexto ficticio").modifier, "#MEDIUM")
+
+    def test_escaped_commands_and_modifiers_preserve_arguments(self) -> None:
+        argument = r"repo; /#literal; \#literal"
+        for modifier_prefix in ("", "/", "\\"):
+            for command_prefix in ("", "/", "\\"):
+                with self.subTest(modifier_prefix=modifier_prefix, command_prefix=command_prefix):
+                    message = f"{modifier_prefix}#LoNg {command_prefix}#BUG {argument}"
+                    result = resolve_command(message)
+                    self.assertEqual(result.command, "#BUG")
+                    self.assertEqual(result.modifier, "#LONG")
+                    self.assertEqual(result.argument, argument)
+        for prefix in ("/", "\\"):
+            self.assertEqual(resolve_command(prefix + "#HELP").command, "#HELP")
+            with self.assertRaises(RoutingError):
+                resolve_command("#SHORT " + prefix + "#LONG #HELP")
+            with self.assertRaises(RoutingError):
+                resolve_command(prefix + "#NOAH")
+            with self.assertRaises(RoutingError):
+                resolve_command(prefix + "#SHORT")
+        for invalid in ("//#HELP", r"\\#HELP", r"/\#HELP"):
+            with self.assertRaises(RoutingError):
+                resolve_command(invalid)
 
     def test_conflicting_modifiers_and_missing_arguments_stop(self) -> None:
         inputs = ("#LONG #SHORT #CV Oferta", "#SHORT", "#CV", "#CVEDIT", "#BLOG")

@@ -8,4 +8,4 @@ Create a self-contained prompt package that preserves the relevant context, desi
 2. Leave genuine reasoning work to the target model when that reasoning has not already been resolved in the current conversation.
 3. Do not overconstrain the target with implementation choices, assumptions, or decisions that were never established.
 4. Preserve ambiguity only when it is real and useful. Bound unresolved uncertainty rather than silently choosing an interpretation.
-5. Apply the shared delivery-shape, ZIP, length, and output contracts from `00_core.md` without adding Codex-specific model, reasoning-effort, local-checkout, or single-agent requirements.
+5. Apply the shared delivery-shape, ZIP, subagent, length, and output contracts from `00_core.md`. Use only model, reasoning and workspace requirements applicable to Chat.
