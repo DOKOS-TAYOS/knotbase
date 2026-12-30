@@ -8,10 +8,14 @@ Usa este procedimiento para incorporar o corregir información profesional o per
 
 Mantener sincronizadas la evidencia trazable y las vistas derivadas de `InfoUser` con el menor número de lecturas y cambios posible, usando `indice_info_user.csv` como inventario y mapa de dependencias.
 
+## Registros de impacto externo
+
+Para citas de terceros, reutilizaciones científicas o de software, menciones y feedback, usa los registros específicos y las reglas de `info_for_ai/info_user/18_impacto_externo.md` seleccionados desde el índice. La URL y la fecha de verificación de cada registro son su evidencia operativa, como en el CSV de citas. No dupliques filas en `_data/` para el mero recuento de impacto. Actualiza la vista por paper y las métricas bibliométricas únicamente cuando cambien las citas; el resto de indicadores se consulta por separado. Conserva los candidatos pendientes sin contarlos como confirmados.
+
 ## Procedimiento
 
 1. Abre `info_for_ai/info_user/00_core.md` y `info_for_ai/info_user/indice_info_user.csv`. No recorras la carpeta completa.
-2. Identifica la fuente canónica responsable del dato. Abre `info_user/_data/README.md` solo si necesitas consultar el esquema de `fuentes.csv`, `hechos.csv`, `capacidades.csv` o `relaciones.csv`.
+2. Identifica la fuente canónica responsable del dato. Si se trata exclusivamente de impacto externo, aplica la sección anterior y las reglas del módulo de impacto, conserva la autorización de escritura privada, omite los pasos 3 y 4 que no correspondan al registro y continúa con las comprobaciones de dependencias y validación. Abre `info_user/_data/README.md` solo si necesitas consultar el esquema de `fuentes.csv`, `hechos.csv`, `capacidades.csv` o `relaciones.csv`.
 3. Si la evidencia todavía no está registrada, añádela primero a `_data/fuentes.csv`. Una declaración directa de the configured user puede ser una fuente válida, pero debe conservar procedencia, fecha, visibilidad, confianza y estado de revisión según el esquema.
 4. Registra después la afirmación en su propietario canónico: hechos y trayectoria en `hechos.csv`, capacidades personales respaldadas en `capacidades.csv`, y únicamente enlaces transversales no redundantes en `relaciones.csv`. No materialices la misma afirmación en varias capas.
 5. Para cada recurso canónico modificado, filtra `indice_info_user.csv` por filas `authority=derived` cuyo `source_of_truth` incluya ese recurso. Revisa solo esas vistas candidatas y actualiza únicamente las que hayan quedado materialmente desfasadas.
