@@ -8,6 +8,10 @@ This domain owns remote GitHub state and operations: pull requests, push and mer
 
 When work concerns the user's own GitHub repositories and either the exact repository must be located or selected, the task spans multiple or all repositories, or the selected workflow performs repository-maintenance operations whose scope depends on archival/development status, also load `repository_inventory_and_scope.md` before repository discovery or mutation.
 
+**Default:** When creating a repository, designing or maintaining its CI, or publishing changes, apply the GitHub Actions efficiency section in the indexed `01_integration_and_publication.md` module. This does not authorize publication, repository-setting changes, branch deletion or unrelated CI redesign.
+
+**Default:** When configuring Dependabot for a new repository or revising its existing configuration, use the repository's documented Dependabot standard as the reference, or the [Knotbase public configuration example](../../.github/dependabot.yml) when no repository-specific standard is available. Adapt the ecosystems, manifest directories and weekly schedule to the repository; preserve justified exceptions and keep security alerts and updates independent of the routine version-update schedule. If the selected reference is unavailable, report the limitation rather than assuming its current contents. This does not authorize changes to other repositories.
+
 ## Identification and scope
 
 1. Identify the exact repository or repository set in scope.
@@ -25,7 +29,7 @@ Apply this precedence:
 3. The selected `github/` instruction.
 4. General operating preferences.
 
-Explicit authorization to publish, integrate, close, resolve, or clean permits the routine remote steps needed for that outcome. It does not permit unrelated mutations, disclosure of sensitive data, or bypassing safeguards.
+**Invariant:** Carry forward authorization already granted in the current request or under the active workflow through all routine steps needed for the authorized outcome. Once an in-scope correction is authorized for remote integration, continue through its routine publication, merge and final verification under that same authorization. Inspect in-scope CI and remote state directly. Request a further decision or approval only when required by the workflow, GitHub or the execution surface, or when the next action requires new authorization. Respect review-only and local-only scopes.
 
 Never disable branch protection, rulesets, required checks, mandatory reviews, signatures, merge queues, or other safeguards. Never force-push or rewrite shared remote history unless it is necessary, safe, and clearly within the authorized scope. Never delete a branch or worktree that contains unique or unverified work, and never silence a security alert by misclassifying it.
 

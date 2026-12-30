@@ -33,6 +33,10 @@ Before editing, identify the repository, current branch, Git status, relevant lo
 
 When the task concerns one of the user's GitHub repositories but the exact repository or repository path has not been supplied and must be located or selected, first resolve it from `../info_user/repositorios_github.csv`. If repository selection also requires remote GitHub inspection, load `../github/00_core.md` and follow its repository-inventory routing. Do not substitute an unscoped GitHub-wide repository search for the maintained inventory while it is available.
 
+## Repository lifecycle efficiency
+
+**Default:** When creating repositories or planning development, minimize redundant validation, remote compute, storage and maintenance work while preserving required quality, security, compatibility and reproducibility. Prefer focused local checks during iteration and coherent validated updates over repeated remote pushes. When designing or changing CI, apply the GitHub Actions efficiency section in `../github/01_integration_and_publication.md` through the indexed GitHub route when that responsibility is active. Preserve deferred routing and approval gates; local planning does not authorize remote operations.
+
 ## Evidence and traceability
 
 - Distinguish verified facts, hypotheses, risks, and proposals.

@@ -4,7 +4,7 @@
 
 Use this module when the user asks to upload or push code, integrate a branch, synchronize a work branch with its base, open or merge a pull request, squash, rebase, or leave changes incorporated into the default branch.
 
-Authorization to publish, integrate, merge, push, synchronize, or equivalent permits the routine steps necessary for that outcome, subject to the shared protections in `00_core.md`. If local code must change, load `../code/00_core.md` and the one relevant code module; for local readiness before handoff, use [../code/08_integration_preparation.md](../code/08_integration_preparation.md).
+Apply the authorization and protections in `00_core.md`. If local code must change, load `../code/00_core.md` and the one relevant code module; for local readiness before handoff, use [../code/08_integration_preparation.md](../code/08_integration_preparation.md).
 
 ## Objective
 
@@ -62,6 +62,20 @@ If repository policy permits updating the default branch this way without bypass
 #### Direct push to the default branch
 
 Use it only when repository policy permits it. Never use direct push to avoid required reviews or checks.
+
+## GitHub Actions efficiency
+
+**Default:** Optimize total development, validation, storage and maintenance cost subject to the repository's quality, security, compatibility and reproducibility requirements. From repository creation, choose a minimal justified CI design: supported platforms and runtimes, meaningful required checks, necessary security checks, and release or research workflows only where needed. Prefer economical runners when they provide equivalent evidence; preserve native-platform and release validation where results can differ.
+
+When creating or maintaining workflows, including changes prepared with Codex or ChatGPT, validate locally and publish one coherent update per branch. Prefer pull requests for integration checks. Restrict push validation to refs that need their own checks and keep post-integration validation as small as the default-branch contract allows. Cancel superseded work by workflow, event and PR or ref. Use distinct groups for independent dispatches or releases.
+
+Keep required check names and meaningful results on every applicable pull request. Confirm rulesets, merge queues and workflow triggers before filtering jobs or events. Run source-only checks once per relevant configuration and keep platform, runtime, native, security and package checks where their results can differ. Use relevant changes, schedules or manual dispatch for expensive non-required benchmarks and experimental workloads. Preserve the full coverage needed before integration and release.
+
+Upload artifacts when they support review, failure diagnosis or distribution. Default to 1–3 days for temporary artifacts and 3–7 days for diagnostics and installer trials. Preserve official releases and irreplaceable scientific evidence through their project-specific archives. Base cache keys on platform, runtime and dependency inputs. Check measured cache size, reuse and rebuild costs before adding caches or increasing their limits.
+
+Coordinate concurrent development before refreshing a branch repeatedly; when the base is advancing, prefer a stable integration checkpoint over repeated equivalent CI runs. After integration, apply the branch-cleanup contract in `04_branch_and_worktree_cleanup.md`; consider automatic head-branch deletion only for repositories where it is compatible with active branches, worktrees and dependent PRs, and only with authorization.
+
+Review Actions changes with actionlint and the repository's applicable local checks before publishing. Verify the resulting checks at the current PR head. Compare run and job counts, runner types and artifact lifetimes. Report runner time, included compute usage, accumulated storage and billed spend as distinct measures, using current GitHub billing documentation and authenticated metrics where available.
 
 ## Select the integration method
 
