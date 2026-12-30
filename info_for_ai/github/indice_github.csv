@@ -1,7 +1,7 @@
 nombre_documento,ruta,descripcion_breve,tipo,estado,idioma_instrucciones
 Shared GitHub rules,github/00_core.md,Remote scope authorization protections tools permissions verification and selective inventory routing,instruction,active,en
 Repository inventory and bulk scope,github/repository_inventory_and_scope.md,Inventory selection archival filtering live repository metadata verification and bounded multi-repository coverage,instruction,active,en
-Integration and publication,github/01_integration_and_publication.md,Push pull request merge squash rebase branch synchronization and verified remote integration,instruction,active,en
+Integration and publication,github/01_integration_and_publication.md,Push pull request merge branch synchronization verified remote integration and GitHub Actions efficiency,instruction,active,en
 Dependabot review,github/02_dependabot_review.md,Classify adjust verify and safely integrate Dependabot pull requests,instruction,active,en
 Security review,github/03_security_review.md,Dependabot code scanning secret scanning and security-advisory remediation,instruction,active,en
 Branch and worktree cleanup,github/04_branch_and_worktree_cleanup.md,Safe cleanup of integrated local and remote branches and completed worktrees,instruction,active,en

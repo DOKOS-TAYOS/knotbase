@@ -192,3 +192,7 @@ The Spanish/English optional style notes, LinkedIn replies and project-delivery 
 ## Delegation policy refresh (2026-12-30)
 
 The public router incorporates the canonical delegation section and escaped-command-token rule, preserving public-only routing and instance gates. The code core retains its documented neutral owner references and temporarily omits only the lifecycle-efficiency section until the GitHub policy is published. The Codex prompting module retains the already-documented portable local-instance adaptation and removes its obsolete single-agent section. The maintenance core retains its configured-instance boundary, project mirror and logbook adaptations. All other refreshed delegation source modules are copied verbatim; source hashes are in `manifests/source_parity.csv`.
+
+## Repository lifecycle refresh (2026-12-30)
+
+`info_for_ai/code/00_core.md` now differs from the canonical source only by the two existing neutral owner substitutions (`Alejandro's` to `the user's`, and `Alejandro Mata Ali` to `the current user`). `info_for_ai/github/00_core.md` preserves its neutral owner substitution and replaces the owner-specific, unverified Gist reference with the target repository's documented standard or the public Knotbase configuration example. The unavailable-reference condition is correspondingly generalized. Other text is canonical. The integration module and index are verbatim; source hashes are in `manifests/source_parity.csv`.

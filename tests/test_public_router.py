@@ -207,7 +207,7 @@ class PublicRouterTests(unittest.TestCase):
         self.assertEqual(
             sum(row[2] == "verbatim" for row in rows[1:]), 110
         )
-        self.assertEqual(sum(row[2] == "privacy-adapted" for row in rows[1:]), 20)
+        self.assertEqual(sum(row[2] == "privacy-adapted" for row in rows[1:]), 21)
         self.assertEqual(sum(row[2] == "portable-owner-adapted" for row in rows[1:]), 9)
 
     def test_codex_first_refresh_contract(self) -> None:
@@ -261,6 +261,30 @@ class PublicRouterTests(unittest.TestCase):
             "info_for_ai/papers/paperfit_execution.md",
             "info_for_ai/code/indice_code.csv",
         ):
+            self.assertEqual(records[relative][1], "verbatim")
+            self.assertEqual(git_blob_sha(ROOT / relative), records[relative][0], relative)
+
+    def test_repository_lifecycle_and_integration_policy(self) -> None:
+        code = (AI / "code/00_core.md").read_text(encoding="utf-8")
+        github = (AI / "github/00_core.md").read_text(encoding="utf-8")
+        integration = (AI / "github/01_integration_and_publication.md").read_text(encoding="utf-8")
+        self.assertIn("## Repository lifecycle efficiency", code)
+        self.assertIn("Preserve deferred routing and approval gates", code)
+        self.assertIn("GitHub Actions efficiency section", github)
+        self.assertIn("Carry forward authorization already granted", github)
+        self.assertIn("Respect review-only and local-only scopes", github)
+        self.assertIn("Never disable branch protection", github)
+        self.assertIn("Knotbase public configuration example", github)
+        self.assertIn("keep security alerts and updates independent", github)
+        self.assertIn("If the selected reference is unavailable", github)
+        self.assertTrue((ROOT / ".github/dependabot.yml").is_file())
+        self.assertIn("## GitHub Actions efficiency", integration)
+        self.assertIn("Keep required check names", integration)
+        self.assertIn("Use distinct groups for independent dispatches or releases", integration)
+        self.assertIn("current PR head", integration)
+        records = {row[0]: row[1:] for row in csv_rows(ROOT / "manifests/source_parity.csv")[1:]}
+        for relative in ("info_for_ai/github/01_integration_and_publication.md",
+                         "info_for_ai/github/indice_github.csv"):
             self.assertEqual(records[relative][1], "verbatim")
             self.assertEqual(git_blob_sha(ROOT / relative), records[relative][0], relative)
 
