@@ -122,3 +122,7 @@ Knotbase now explicitly supports a consumer who has no GitHub account, connector
 ## Operational README standard (2026-12-15)
 
 The documentation module and code index are refreshed verbatim from the canonical source; the public code core activates the same standard for repository creation, documentation and user-facing changes. The core retains its neutral owner references and the existing omission of the private lifecycle-efficiency section, whose GitHub Actions policy has not been published in this public integration module. This is recorded as `public-routing-adapted` in the source ledger. No command, permission, private record or dependency on a private checkout is introduced. Structural validation is distinct from consumer-runtime acceptance.
+
+## Cost-controlled delegation and escaped command prefixes (2026-12-30)
+
+The global router recognizes exactly one leading slash or backslash for command and length-modifier lookup, without changing arguments or the 64-command registry. The coordinator defaults to working alone; Chat and Codex can delegate bounded, verifiable tasks only to explicitly selected GPT-6 Luna, with at most four launches across the task, cost and elapsed-time criteria, and coordinator-owned integration and verification. The shared prompting, code, manuscript and maintenance contracts apply the same rule, replacing the former `#CYCLE`-only exception. Public-reference, private-instance, privacy and approval boundaries remain unchanged.

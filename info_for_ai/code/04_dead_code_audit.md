@@ -70,8 +70,6 @@ Before removing or consolidating anything:
 
 Track each finding as `open`, `removed`, `consolidated`, `false positive`, `accepted`, or `requires decision`. Do not claim removal safety without evidence covering the material consumer and compatibility surfaces.
 
-When this contract is executed by Codex, the entire authorized cleanup unit must run in the same Codex agent. Do not spawn or delegate to corrector subagents, parallel agents, background agents, agent pools, or equivalent delegated workers. The only exception is an independently activated `#CYCLE` workflow under its own contract.
-
 ## Publication semantics
 
 For a direct `#DEAD` workflow, the isolated `ok` authorizes the Codex-first remediation loop to publish and integrate verified in-scope cleanup through the target repository's authenticated remote when safe. At publication time load `../github/00_core.md`, `../github/indice_github.csv`, and the applicable indexed GitHub integration module. Publish only verified task state to the current safe work branch or pull request and verify the remote state and checks before integration.

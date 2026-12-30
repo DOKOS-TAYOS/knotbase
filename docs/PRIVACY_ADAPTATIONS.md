@@ -188,3 +188,7 @@ Ten of the 16 original files contain owner-specific references. Exactly **17 sub
 - Rationale: remove the hard-coded original owner or gender reference while maintaining the unchanged workflow contract.
 
 The Spanish/English optional style notes, LinkedIn replies and project-delivery modules are literal original copies. The shared core requires the single owner-name substitution documented above. No email addresses, signatures, third-party content or private accounts have been published. As in other domains, privacy substitution and source parity do not constitute end-to-end command-runtime verification.
+
+## Delegation policy refresh (2026-12-30)
+
+The public router incorporates the canonical delegation section and escaped-command-token rule, preserving public-only routing and instance gates. The code core retains its documented neutral owner references and temporarily omits only the lifecycle-efficiency section until the GitHub policy is published. The Codex prompting module retains the already-documented portable local-instance adaptation and removes its obsolete single-agent section. The maintenance core retains its configured-instance boundary, project mirror and logbook adaptations. All other refreshed delegation source modules are copied verbatim; source hashes are in `manifests/source_parity.csv`.

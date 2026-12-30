@@ -91,8 +91,6 @@ Apply this section to every correction unit in direct `#OPT` remediation, and wh
 
 A correction unit should contain one measured performance finding or a small group of tightly related measured findings that can be reviewed and verified coherently. A `requires validation` candidate must first obtain a reliable baseline and become actionable before production code is changed for it. Prefer the highest-priority safely actionable findings first: `HIGH`, then `MEDIUM`, then `LOW`.
 
-**Invariant:** When this workflow is executed by Codex without `#CYCLE`, perform the entire correction batch in the same Codex agent. Do not spawn or delegate to corrector subagents, parallel agents, background agents, agent pools, or equivalent delegated workers. The only exception is when `#CYCLE` actively selects `06_cyclic_agent_workflow.md`, whose own bounded subagent contract then governs the cycle.
-
 For every corrected finding:
 
 1. reproduce the baseline on the current pre-change state when feasible;

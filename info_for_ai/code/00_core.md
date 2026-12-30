@@ -18,9 +18,7 @@ When generated or modified code is scientific or research code whose primary pur
 
 Apply the Codex-first development and model-selection contract in `AGENTS.md`. Perform the complete technical task in the same Codex context by default; do not split reasoning, implementation and verification across ChatGPT and Codex to save quota.
 
-**Invariant:** When any `code/` workflow is executed by or delegated to Codex, Codex must operate in single-agent mode. Do not spawn, invoke, or delegate work to subagents, parallel agents, background agents, agent pools, or equivalent delegated agent workers, and do not require the user to enable subagents.
-
-**Invariant:** The sole exception is when `06_cyclic_agent_workflow.md` is actively selected through `#CYCLE`. Only that cyclic workflow may use subagents, and only according to the roles and coordination rules defined there. Loading a bug, performance, dead-code, testing, refactoring, reproduction, correction, or other code workflow without `#CYCLE` never authorizes subagents.
+**Invariant:** Apply the subagent policy in `AGENTS.md` to every code workflow. The coordinator retains technical decisions, final verification and responsibility for authorized changes.
 
 ## Precedence and repository context
 
