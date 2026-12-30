@@ -60,6 +60,10 @@ A fork of this public repository remains public. Use it for public material and 
 
 Never commit credentials, tokens, or private personal information to the public upstream or a public fork. See the [Getting started privacy guidance](docs/GETTING_STARTED.md#2-requirements-and-privacy-decisions) and [bootstrap contract](BOOTSTRAP.md).
 
+## External impact tracking in a private instance
+
+A configured private knowledge instance can track academic citations, verified scientific and software reuse, external mentions and feedback separately. Follow the [indexed external-impact contract](info_for_ai/info_user/18_impacto_externo.md) for evidence, influence, verification and the citation-schema upgrade. The public upstream provides only empty schemas; never publish personal records to it.
+
 ## Repository documentation standard
 
 When creating, updating or documenting a repository, make its README a practical first-use guide: clear prerequisites, navigation by user goal, independently copyable command blocks, exact setup and usage order, expected results and verification. Keep advanced details in linked documentation and preserve security and authorization boundaries for optional remote access.
